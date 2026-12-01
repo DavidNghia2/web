@@ -110,6 +110,56 @@ function initLockScreenSystem(recipients) {
       return;
     }
 
+    // Kiểm tra mật mã bí mật mở không gian Cực Quang & Đom Đóm
+    if (typeof window.btoa === 'function' && window.btoa(entered) === 'MDcxMTI2') {
+      passInput.classList.remove('shake');
+      passInput.classList.add('correct');
+
+      if (errorMsg) {
+        errorMsg.textContent = "Đang mở bầu trời cực quang dành riêng cho em... ✨";
+        errorMsg.classList.add('success');
+      }
+
+      if (typeof playSoftChimeSound === 'function') {
+        playSoftChimeSound();
+      }
+
+      try {
+        sessionStorage.setItem('secret_aurora_unlocked', 'MDcxMTI2');
+      } catch (err) {
+        // Fallback nếu trình duyệt hạn chế sessionStorage
+      }
+
+      btnUnlock.disabled = true;
+
+      // Ẩn ngay toàn bộ giao diện 20/10 phía sau để tuyệt đối không bị lộ thoáng qua
+      document.querySelectorAll('.app-header, .screens-container, .step-indicators').forEach((el) => {
+        el.style.visibility = 'hidden';
+      });
+
+      // Phủ màn chuyển cảnh nền đêm Cực Quang đồng màu với secret.html rồi chuyển trang mượt
+      const auroraCurtain = document.createElement('div');
+      auroraCurtain.style.cssText = [
+        'position:fixed',
+        'inset:0',
+        'z-index:9999',
+        'background:radial-gradient(ellipse at 50% 35%, #0c1834 0%, #040814 100%)',
+        'opacity:0',
+        'transition:opacity 0.48s ease',
+        'pointer-events:auto'
+      ].join(';');
+      document.body.appendChild(auroraCurtain);
+
+      requestAnimationFrame(() => {
+        auroraCurtain.style.opacity = '1';
+      });
+
+      setTimeout(() => {
+        window.location.replace('secret.html');
+      }, 520);
+      return;
+    }
+
     // Tìm kiếm người nhận trong danh sách 8 người
     const matchedRecipient = recipients.find(r => r.password === entered || (r.altPassword && r.altPassword === entered));
 
