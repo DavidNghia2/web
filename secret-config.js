@@ -62,7 +62,7 @@ const SECRET_CONFIG = {
       id: "confession",
       tabLabel: "1. Tỏ Tình 07/11 💌",
       title: "Khoảnh Khắc Tỏ Tình Dưới Ánh Đèn Vàng",
-      subtitle: "Highlight 07/11/2026 • Nhạc: Lỡ Thương Nhau (Bụi Sao Bay OST)",
+      subtitle: "Highlight 07/11/2026 • Nhạc: Lỡ Thương Nhau (Bò Sữa Bay OST)",
       src: "video/secret/confession-highlight.mp4",
       poster: "images/secret/photo-01.jpg"
     },
@@ -101,42 +101,42 @@ const SECRET_CONFIG = {
     {
       url: "images/secret/photo-04.jpg",
       caption: "Bàn Tay Đan Chặt",
-      date: "Đêm 07/11",
+      date: "",
       backTitle: "Đan tay đi cùng nhau",
       backMessage: "Bàn tay nhỏ xíu nằm gọn trong tay anh — mong rằng từ hôm nay về sau, mình sẽ luôn nắm chặt tay nhau đi qua thật nhiều mùa nữa."
     },
     {
       url: "images/secret/photo-05.jpg",
       caption: "Đêm Trước Ngày Đặc Biệt (1)",
-      date: "06/11/2026",
+      date: "",
       backTitle: "Chiếc mũ áo phao dễ thương",
       backMessage: "Nhìn em trùm mũ áo phao cười xinh thế này, ngay từ tối hôm trước anh đã biết mình thương em nhiều đến mức nào rồi."
     },
     {
       url: "images/secret/photo-06.jpg",
       caption: "Đêm Trước Ngày Đặc Biệt (2)",
-      date: "06/11/2026",
+      date: "",
       backTitle: "Nụ cười tiếp thêm can đảm",
       backMessage: "Nụ cười rạng rỡ dưới ánh đèn đêm này chính là lý do khiến anh có đủ can đảm để tỏ tình với em vào ngày hôm sau."
     },
     {
       url: "images/secret/photo-07.jpg",
       caption: "Hai Đứa Mình Dễ Thương Quá Nè",
-      date: "06/11/2026",
+      date: "",
       backTitle: "Mãi vui vẻ thế này nhé",
       backMessage: "Cứ ở bên nhau hồn nhiên, vui vẻ và chụp thêm thật nhiều tấm ảnh đáng yêu như thế này nữa nhé em!"
     },
     {
       url: "images/secret/photo-08.jpg",
       caption: "Hai Chiếc Bóng Sát Cạnh Nhau",
-      date: "Kỷ niệm bên em",
+      date: "",
       backTitle: "Những buổi tối đi dạo",
       backMessage: "Thích cả những buổi tối đi dạo bình yên, chỉ nhìn bóng hai đứa đổ xuống mặt đường thôi cũng thấy lòng ấm áp."
     },
     {
       url: "images/secret/photo-09.jpg",
       caption: "Bóng Trái Tim Nhỏ Của Hai Đứa",
-      date: "Kỷ niệm bên em",
+      date: "",
       backTitle: "Điều đáng yêu nhất",
       backMessage: "Mỗi lần đi cạnh em, đến cả chiếc bóng trên mặt đường cũng trở nên đáng yêu lạ thường."
     }
@@ -219,7 +219,7 @@ const SECRET_CONFIG = {
     promiseFooter: "Mãi thương em — Vũ Hoàng Mai 🤍"
   },
 
-  // 7. Playlist 3 bài nhạc nền Đĩa Than (tự động dừng khi phát Video Highlight)
+  // 7. Playlist nhạc nền Đĩa Than (2 bài chính chuyển qua lại: Until I Found You <-> Gói Con Tim Làm Quà, kèm Lỡ Thương Nhau & playlist phụ)
   musicPlaylist: [
     {
       title: "Until I Found You",
@@ -227,6 +227,20 @@ const SECRET_CONFIG = {
       src: "music/secret/until-i-found-you.mp3",
       startTime: 56,
       highlightLyric: "“I would never fall in love again until I found her...”"
+    },
+    {
+      title: "Gói Con Tim Làm Quà",
+      artist: "Mounter x Nguyễn Hùng (Bò Sữa Bay OST)",
+      src: "music/secret/goi-con-tim-lam-qua.mp3",
+      startTime: 60,
+      highlightLyric: "“Gói con tim làm quà gửi riêng em — người anh đã chờ thật lâu...”"
+    },
+    {
+      title: "Lỡ Thương Nhau",
+      artist: "Bò Sữa Bay OST",
+      src: "music/secret/lo-thuong-nhau.mp3",
+      startTime: 52,
+      highlightLyric: "“Lỡ thương nhau rồi thì nắm tay nhau đi qua thật nhiều mùa nữa nhé em...”"
     },
     {
       title: "Chờ Chút",

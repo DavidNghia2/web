@@ -562,9 +562,47 @@
     const counterEl = document.getElementById('deck-counter-label');
     const btnPrev = document.getElementById('btn-deck-prev');
     const btnNext = document.getElementById('btn-deck-next');
+    const btnZoom = document.getElementById('btn-zoom-photo');
+    const lightbox = document.getElementById('secret-photo-lightbox');
+    const lightboxImg = document.getElementById('secret-lightbox-img');
+    const lightboxCap = document.getElementById('secret-lightbox-caption');
+    const lightboxDate = document.getElementById('secret-lightbox-date');
+    const btnCloseLightbox = document.getElementById('btn-close-lightbox');
+    const lightboxBackdrop = document.getElementById('secret-lightbox-backdrop');
 
     let currentIdx = 0;
     let isSwiping = false;
+
+    function openLightbox(item) {
+      if (!lightbox || !lightboxImg || !item) return;
+      lightboxImg.src = item.url;
+      lightboxImg.alt = item.caption || 'Ảnh kỷ niệm';
+      if (lightboxCap) lightboxCap.textContent = item.caption || '';
+      if (lightboxDate) lightboxDate.textContent = item.date ? `✦ ${item.date} ✦` : '';
+      lightbox.classList.add('active');
+      lightbox.setAttribute('aria-hidden', 'false');
+      if (audioSystem) audioSystem.playSoftChime(780);
+    }
+
+    function closeLightbox() {
+      if (!lightbox) return;
+      lightbox.classList.remove('active');
+      lightbox.setAttribute('aria-hidden', 'true');
+    }
+
+    if (btnZoom) {
+      btnZoom.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openLightbox(photos[currentIdx]);
+      });
+    }
+    if (btnCloseLightbox) btnCloseLightbox.addEventListener('click', closeLightbox);
+    if (lightboxBackdrop) lightboxBackdrop.addEventListener('click', closeLightbox);
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && lightbox && lightbox.classList.contains('active')) {
+        closeLightbox();
+      }
+    });
 
     function renderDots() {
       if (!dotsEl) return;
